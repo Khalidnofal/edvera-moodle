@@ -8,8 +8,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && a2enmod rewrite headers remoteip \
     && rm -rf /var/lib/apt/lists/*
 
-ARG MOODLE_VERSION=5018
-RUN curl -fSL "https://download.moodle.org/download.php/direct/stable501/moodle-5.1.8.tgz" -o /tmp/moodle.tgz \
+ARG MOODLE_VERSION=5019
+RUN curl -fSL "https://download.moodle.org/download.php/direct/stable501/moodle-5.1.9.tgz" -o /tmp/moodle.tgz \
     && mkdir -p /var/www/html \
     && tar -xzf /tmp/moodle.tgz -C /tmp \
     && cp -a /tmp/moodle/. /var/www/html/ \
