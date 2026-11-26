@@ -37,7 +37,7 @@ services:
     build: .
     restart: unless-stopped
     user: www-data
-    command: ["/bin/sh", "-c", "while true; do php /var/www/html/admin/cli/cron.php; sleep 60; done"]
+    command: ["/bin/sh", "-c", "while true; do php /var/www/html/admin/cli/cron.php --keep-alive=50; sleep 5; done"]
     environment:
       MOODLE_URL: https://edvera.tech
       MOODLE_DB_PASSWORD: ${MOODLE_DB_PASSWORD:?set_db_password}
