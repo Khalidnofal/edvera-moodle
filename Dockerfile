@@ -18,6 +18,13 @@ RUN curl -fSL "https://download.moodle.org/download.php/direct/stable501/moodle-
     && mkdir -p /var/moodledata \
     && chown -R www-data:www-data /var/moodledata
 
+ARG MOOVE_COMMIT=c2b1d0252d543f027309276d42742863dba63ed7
+RUN curl -fSL "https://github.com/willianmano/moodle-theme_moove/archive/${MOOVE_COMMIT}.tar.gz" -o /tmp/moove.tgz \
+&& mkdir -p /var/www/html/public/theme/moove \
+&& tar -xzf /tmp/moove.tgz -C /var/www/html/public/theme/moove --strip-components=1 \
+&& rm /tmp/moove.tgz \
+&& chown -R www-data:www-data /var/www/html/public/theme/moove
+
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/*.conf /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 COPY php.ini /usr/local/etc/php/conf.d/99-moodle.ini
